@@ -3,454 +3,765 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MUA | あなた自身を纏うネイル</title>
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>nail salon MUA | 白とグレーの洗練された指先</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
+        /* SWELL無効化リセット（全体） */
+        body, #content, .l-main, .l-container, .post_content, .entry-content {
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+        .l-container.is-fullwidth > .l-inner {
+            max-width: 100% !important;
+            padding: 0 !important;
+        }
+        .l-header, .l-footer, #after_content, .w-beforeFooter, .c-share, .p-article-meta, .c-breadcrumbs {
+            display: none !important;
+        }
+
+        /* SWELLの見出し装飾を強制リセット */
+        .lp-wrapper h1, .lp-wrapper h2, .lp-wrapper h3, .lp-wrapper h4 {
+            background: none !important; border: none !important; padding: 0 !important; margin: 0 !important;
+            box-shadow: none !important; border-radius: 0 !important; font-size: inherit !important; color: inherit !important;
+        }
+        .lp-wrapper h2::before, .lp-wrapper h2::after, .lp-wrapper h3::before, .lp-wrapper h3::after {
+            content: none !important; display: none !important;
+        }
+
+        /* =========================================
+           LP用 CSS (White & Silver Edition)
+           ========================================= */
         :root {
-            --c-white: #ffffff;
-            --c-black: #222222;
-            --c-gray-50: #fcfcfd;
-            --c-gray-100: #f4f4f7;
-            --c-gray-200: #ebebef;
-            --c-gray-400: #a1a1a6;
-            --c-gray-text: #66666b;
-            --c-silver: #d2d2d7;
-            --f-en: 'Cormorant Gramond', serif;
-            --f-jp: 'Shippori Mincho', serif;
-            --f-sans: 'Zen Kaku Gothic New', sans-serif;
-            --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
-            --scroll-pos: 0;
+            --c-bg-base: #FFFFFF; 
+            --c-bg-sub: #F8F9FA;
+            --c-text-main: #333333; 
+            --c-text-light: #666666; 
+            --c-accent: #B0B7BD; /* Silver/Cool Grey */
+            --c-border: #E0E4E7;
+            --f-en: 'Cormorant Garamond', serif; 
+            --f-jp-serif: 'Shippori Mincho', serif; 
+            --f-jp-sans: 'Zen Kaku Gothic New', sans-serif; 
         }
 
-        /* Base Reset */
-        * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        body {
-            background-color: var(--c-white);
-            color: var(--c-black);
-            font-family: var(--f-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+        .lp-wrapper *, .lp-wrapper *::before, .lp-wrapper *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .lp-wrapper {
+            background-color: var(--c-bg-base); color: var(--c-text-main); font-family: var(--f-jp-sans);
+            line-height: 1.9; letter-spacing: 0.08em; overflow-x: hidden; width: 100%; position: relative; font-size: 16px;    
         }
 
-        /* --- Background Layers (Line Art Style) --- */
-        .mua-background-canvas {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
+        .lp-wrapper a { text-decoration: none; color: inherit; transition: all 0.4s ease; }
+
+        /* 画像共通 */
+        .lp-wrapper img {
+            display: block; width: 100%; height: auto;
+            border: none; box-shadow: none; border-radius: 0;
+        }
+
+        /* 背景テクスチャ */
+        .bg-texture {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; 
+            background-image: url('https://www.transparenttextures.com/patterns/white-diamond.png');
+            background-color: var(--c-bg-base); opacity: 0.4; pointer-events: none;
+        }
+
+        /* 線画アニメーション用の背景コンテナ - ネイル塗布のような質感 */
+        .line-art-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .line-svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; filter: url(#glitter-filter); }
+        .line-path { 
+            fill: none; 
+            stroke: var(--c-accent); 
+            stroke-width: 2; 
+            opacity: 0.25; 
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ヘッダー */
+        #lp-header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5% !important;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; transition: padding 0.3s, background 0.3s;
+        }
+        #lp-header.is-scrolled {
+            background: rgba(255, 255, 255, 0.95); padding: 15px 5% !important; box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+        .logo-text { font-family: var(--f-en); font-size: 2rem; color: var(--c-text-main); letter-spacing: 0.2em; }
+        .pc-nav { display: flex; gap: 40px; }
+        .nav-link { font-family: var(--f-en); font-size: 0.9rem; color: var(--c-text-main); font-weight: 400; }
+        .nav-link:hover { color: var(--c-accent); }
+
+        /* レイアウト */
+        .section-padding { padding: 120px 0; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+        .text-center { text-align: center; }
+
+        h2.title-en, .title-en {
+            font-family: var(--f-en); font-size: clamp(3.5rem, 10vw, 6rem) !important; 
+            line-height: 1; font-weight: 300; margin-bottom: 10px !important; display: block; color: var(--c-accent); width: 100%;
+        }
+        .title-jp {
+            font-family: var(--f-jp-serif); font-size: 0.9rem; color: var(--c-text-light);
+            display: block; margin-bottom: 40px; letter-spacing: 0.2em;
+        }
+
+        /* ヒーローセクション */
+        .hero { height: 100vh; width: 100%; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg-wrapper { position: absolute; top: -10%; left: -10%; width: 120%; height: 120%; z-index: 1; }
+        .hero-bg-img {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1);
+            transition: opacity 2s ease-out, transform 2s ease-out; filter: brightness(0.85) contrast(1.05); 
+        }
+        .hero-bg-img.loaded { opacity: 1; transform: scale(1); }
+        .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+        .hero-logo-wrapper {
+            position: relative; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translateY(30px); transition: all 1.5s 0.5s;
+        }
+        .hero-logo-img { width: 75%; height: auto; position: relative; z-index: 2; }
+        .hero-glass-bg {
+            position: absolute; width: 260px; height: 260px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.3); z-index: 1;
+        }
+        .hero-sub-text {
+            font-family: var(--f-jp-serif); font-size: 1rem; color: rgba(255, 255, 255, 1); margin-top: 40px; letter-spacing: 0.3em;
+            opacity: 0; transform: translateY(20px); transition: all 1.5s 0.8s; text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .hero.active .hero-logo-wrapper, .hero.active .hero-sub-text { opacity: 1; transform: translateY(0); }
+
+        .sticky-wrapper { position: relative; z-index: 10; background: transparent; }
+
+        /* Concept */
+        .intro-section { padding-top: 140px; padding-bottom: 0; display: flex; flex-direction: column; align-items: center; }
+        .intro-text-block { max-width: 650px; text-align: center; margin: 0 auto 100px; }
+        .intro-p { font-family: var(--f-jp-serif); font-size: 1.05rem; line-height: 2.4; margin-bottom: 2rem; color: var(--c-text-main); }
+
+        /* Works (Gallery) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .gallery-item {
+            position: relative;
             overflow: hidden;
-            pointer-events: none;
+            width: 100%;
+            aspect-ratio: 3 / 4; 
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: #eee;
+        }
+        @media (min-width: 769px) {
+            .gallery-item:nth-child(even) {
+                margin-top: 60px;
+            }
         }
 
-        .mua-bg-marble {
-            position: absolute; inset: 0;
-            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
-                        url('https://images.unsplash.com/photo-1604147706480-2db472390f70?q=80&w=2000&auto=format&fit=crop') center/cover;
-            opacity: 0.3;
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
         }
 
-        /* Abstract Line Art */
-        .line-art-container {
-            position: absolute;
-            inset: 0;
-            opacity: 0.15;
-        }
+        /* Menu */
+        #menu { margin-top: 60px; padding-top: 0; } 
+        .menu-visual-block { display: grid; grid-template-columns: 1fr 1fr; min-height: auto; margin: 0; border-bottom: 1px solid rgba(0,0,0,0.03); }
+        .menu-visual-block:nth-child(even) .menu-img-col { order: 2; }
+        .menu-visual-block:nth-child(even) .menu-txt-col { order: 1; }
+        .menu-img-col { position: relative; overflow: hidden; height: 100%; min-height: 650px; background: #f0f0f0; }
+        .menu-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; }
+        .menu-visual-block:hover .menu-img { transform: scale(1.03); }
+        .menu-txt-col { padding: 80px 60px; background: var(--c-bg-base); display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+        .menu-txt-inner { max-width: 600px; margin: 0 auto; width: 100%; }
 
-        .abstract-line {
-            position: absolute;
-            width: 150%;
-            height: 1px;
-            background: var(--c-black);
-            transform-origin: left;
-            will-change: transform;
+        h3.menu-cat-title, .menu-cat-title {
+            font-family: var(--f-en); font-size: 3.2rem !important; color: var(--c-accent); margin-bottom: 15px !important; line-height: 1.1; border-bottom: none !important; font-weight: 300;
         }
+        .menu-cat-sub { font-size: 0.85rem; color: var(--c-text-light); margin-bottom: 60px; display: block; letter-spacing: 0.15em; }
 
-        /* Scroll-linked Typography */
-        .bg-typo {
-            position: fixed;
-            font-family: var(--f-en);
-            font-size: 20vw;
-            color: var(--c-black);
-            opacity: 0.02;
-            white-space: nowrap;
-            z-index: -1;
-            pointer-events: none;
-            line-height: 1;
-            font-weight: 300;
-            will-change: transform;
-        }
-        .typo-1 { top: 15%; left: -5%; transform: translateX(calc(var(--scroll-pos) * -0.15px)); }
-        .typo-2 { bottom: 15%; right: -5%; transform: translateX(calc(var(--scroll-pos) * 0.1px)); }
+        .menu-item-row { display: flex; gap: 24px; margin-bottom: 45px; padding-bottom: 30px; border-bottom: 1px solid #F0F0F0; align-items: flex-start; }
+        .menu-thumb { width: 110px; height: 110px; flex-shrink: 0; border-radius: 2px; overflow: hidden; background: #eee; }
+        .menu-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .menu-item-content { flex: 1; }
+        .menu-item-header { display: flex; justify-content: space-between; font-family: var(--f-jp-serif); font-size: 1.1rem; margin-bottom: 10px; font-weight: 500; }
+        .menu-item-price { font-family: var(--f-en); font-size: 1.35rem; color: var(--c-text-main); margin-left: 20px; white-space: nowrap; font-weight: 400; }
+        .menu-item-desc { font-size: 0.85rem; color: var(--c-text-light); line-height: 1.8; }
+        .menu-options { font-size: 0.75rem; color: var(--c-accent); margin-top: 8px; font-style: normal; font-weight: 500; }
 
-        /* SVG Decorative Lines */
-        .mua-lines { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-        .mua-path { fill: none; stroke: var(--c-gray-400); stroke-width: 0.2; stroke-dasharray: 6000; stroke-dashoffset: 6000; opacity: 0.4; transition: stroke-dashoffset 0.1s linear; }
+        .reveal-text { opacity: 0; transform: translateY(40px); transition: opacity 1s, transform 1s; }
+        .reveal-text.is-visible { opacity: 1; transform: translateY(0); }
 
-        /* --- Header --- */
-        .header {
-            position: fixed; top: 0; width: 100%; padding: clamp(15px, 2.5vw, 25px) 0;
-            z-index: 1000; transition: 0.5s var(--ease);
-        }
-        .header.scrolled {
-            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            padding: clamp(10px, 1.5vw, 15px) 0; border-bottom: 1px solid var(--c-gray-200);
-        }
-        .header-inner { width: 90%; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo-text { font-family: var(--f-en); font-size: 1.2rem; letter-spacing: 0.4em; text-decoration: none; color: var(--c-black); font-weight: 300; }
+        .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 900px; margin: 0 auto; }
+        .menu-item-simple { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #F5F5F5; }
+
+        /* ボタンデザインの刷新 */
+        .cta-area { text-align: center; margin-top: 80px; margin-bottom: 40px; }
         
-        .nav-menu { display: flex; gap: clamp(10px, 2vw, 30px); align-items: center; }
-        .nav-menu a { font-size: 0.65rem; text-decoration: none; color: var(--c-gray-text); letter-spacing: 0.15em; text-transform: uppercase; transition: 0.3s; }
-        .nav-menu a:hover { color: var(--c-black); }
-        .nav-book { background: var(--c-black); color: #fff !important; padding: 10px 22px; font-weight: 500; white-space: nowrap; }
+        /* メインボタン (Reserve Now) */
+        .btn-reserve-page { 
+            display: inline-block;
+            font-family: var(--f-en); font-size: 1.1rem; letter-spacing: 0.2em; color: #fff; 
+            border: 1px solid var(--c-text-main); padding: 18px 60px; border-radius: 0; background: var(--c-text-main); 
+            cursor: pointer; transition: all 0.4s; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .btn-reserve-page:hover { background: var(--c-accent); border-color: var(--c-accent); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
 
-        /* --- Hero --- */
-        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-        .hero-img-box { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
-        .hero-img { width: 100%; height: 115%; object-fit: cover; filter: brightness(0.8); will-change: transform; }
-        .hero-vignette { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.1) 100%); }
-        .hero-content { position: relative; z-index: 10; width: 100%; text-align: center; }
-        .hero-logo-unit { position: relative; width: clamp(130px, 35vw, 220px); margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(20px); transition: 2s var(--ease); }
-        .hero-glass-circle { position: absolute; width: 75%; aspect-ratio: 1/1; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); border-radius: 50% !important; z-index: 1; }
-        .hero-logo-img { width: 100%; position: relative; z-index: 2; filter: brightness(100); }
-        .hero-copy { font-family: var(--f-jp); font-size: clamp(0.9rem, 2vw, 1.4rem); font-weight: 500; letter-spacing: 0.4em; color: var(--c-white); line-height: 2.2; opacity: 0; transform: translateY(20px); transition: 2.2s 0.3s var(--ease); text-shadow: 0 5px 35px rgba(0,0,0,0.5); }
+        /* セカンダリボタン (View More / Reviews) - 背景同化防止 */
+        .btn-outline {
+            display: inline-block;
+            font-family: var(--f-en); font-size: 1rem; letter-spacing: 0.15em; color: var(--c-text-main); 
+            border: 1px solid var(--c-accent); padding: 15px 50px; border-radius: 0; background: #FFFFFF; 
+            cursor: pointer; transition: all 0.4s; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-decoration: none;
+        }
+        .btn-outline:hover {
+            background: var(--c-accent);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
 
-        /* --- Sections --- */
-        .sec { padding: clamp(80px, 15vw, 160px) 0; position: relative; z-index: 10; }
-        .bg-gray { background-color: rgba(244, 244, 247, 0.6); backdrop-filter: blur(10px); }
-        .container { width: 92%; max-width: 1300px; margin: 0 auto; }
-        .sec-title { font-family: var(--f-en); font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 300; margin-bottom: 70px; letter-spacing: 0.15em; border-left: 1px solid var(--c-black); padding-left: 25px; }
+        /* Voice */
+        .voice-section { background: var(--c-bg-sub); overflow: hidden; padding: 120px 0; border-top: 1px solid #F0F0F0; border-bottom: 1px solid #F0F0F0; }
+        .voice-marquee-wrapper { width: 100%; display: flex; margin-top: 60px; }
+        .voice-track { display: flex; gap: 40px; animation: marquee 60s linear infinite; width: max-content; padding-left: 40px; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .voice-card { width: 380px; background: #fff; padding: 40px; border: none; flex-shrink: 0; border-radius: 2px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .voice-card-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 0.8rem; color: #999; }
+        .voice-stars { color: var(--c-accent); letter-spacing: 2px; }
+        .voice-body { font-size: 0.9rem; line-height: 2; color: #555; }
 
-        /* Works: Small Photos Grid */
-        .mua-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-        .gallery-card { position: relative; overflow: hidden; aspect-ratio: 1/1; border: 1px solid var(--c-gray-200); background: var(--c-gray-100); }
-        .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: 1.2s var(--ease); will-change: transform; }
-        .gallery-card:hover img { transform: scale(1.1); }
+        /* Info & Footer */
+        .info-block { background: #fff; padding: 100px 80px; margin-top: 60px; border: 1px solid #F0F0F0; }
+        .store-block { margin-bottom: 60px; border-bottom: 1px dashed #EEE; padding-bottom: 60px; }
+        .store-name { font-family: var(--f-jp-serif); font-size: 1.5rem; color: var(--c-text-main); margin-bottom: 40px; display: flex; align-items: center; gap: 20px; font-weight: 500; }
+        .store-name::after { content: ''; flex: 1; height: 1px; background: #EEE; }
+        .info-row { display: flex; padding: 18px 0; align-items: baseline; font-size: 0.95rem; border-bottom: 1px solid #FAFAFA; }
+        .info-label { width: 160px; font-weight: 500; color: var(--c-text-light); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; }
+        .info-val { flex: 1; line-height: 2; color: var(--c-text-main); }
+        .insta-link { display: inline-block; font-family: var(--f-en); font-size: 1.1rem; color: var(--c-text-main); border-bottom: 1px solid var(--c-text-main); padding-bottom: 5px; margin-top: 20px; }
+        .insta-link:hover { color: var(--c-accent); border-color: var(--c-accent); }
 
-        /* Menu: Full List */
-        .menu-list { border-top: 1px solid var(--c-black); margin-top: 50px; }
-        .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 25px 0; border-bottom: 1px solid var(--c-gray-200); transition: 0.4s; text-decoration: none; color: inherit; }
-        .menu-item:hover { background-color: var(--c-gray-50); padding-left: 20px; padding-right: 20px; }
-        .menu-item-info { display: flex; align-items: center; gap: 25px; }
-        .menu-thumb { width: clamp(60px, 10vw, 80px); height: clamp(60px, 10vw, 80px); object-fit: cover; }
-        .menu-item h3 { font-family: var(--f-jp); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.1em; }
-        .menu-item .price { font-family: var(--f-en); font-size: 1.3rem; font-weight: 300; color: var(--c-gray-text); }
-        .menu-cat { font-family: var(--f-en); font-size: 0.7rem; color: var(--c-gray-400); letter-spacing: 0.2em; display: block; margin-bottom: 5px; }
+        .lp-wrapper footer { padding: 100px 0 60px; text-align: center; background: #fff; }
+        .footer-logo { font-family: var(--f-en); font-size: 2.2rem; color: var(--c-text-main); margin-bottom: 30px; letter-spacing: 0.3em; }
 
-        /* Voice: Extended Reviews */
-        .voice-grid { display: grid; grid-template-columns: 1fr; gap: 80px; }
-        .voice-item { opacity: 0.1; transition: 1.2s var(--ease); transform: translateY(20px); }
-        .voice-item.active { opacity: 1; transform: translateY(0); }
-        .voice-item p { font-family: var(--f-jp); font-size: clamp(1.1rem, 3vw, 1.8rem); line-height: 1.8; margin-bottom: 20px; position: relative; padding-left: 30px; }
-        .voice-item p::before { content: "“"; position: absolute; left: 0; top: -10px; font-family: var(--f-en); font-size: 4rem; color: var(--c-gray-200); }
-        .voice-item span { font-family: var(--f-en); color: var(--c-gray-400); font-size: 0.85rem; letter-spacing: 0.2em; border-bottom: 1px solid var(--c-gray-200); padding-bottom: 5px; }
-        .voice-btn-area { text-align: center; margin-top: 80px; }
-        .view-more-line { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--c-black); text-decoration: none; border-bottom: 1px solid var(--c-black); padding-bottom: 5px; transition: 0.3s; }
-        .view-more-line:hover { opacity: 0.6; }
+        /* Reserve Interation */
+        .reserve-interaction-wrapper { position: relative; display: inline-block; }
+        .reserve-links-expand { 
+            position: absolute; top: 110%; left: 50%; transform: translateX(-50%); 
+            display: flex; gap: 15px; opacity: 0; pointer-events: none; transition: all 0.4s;
+        }
+        .reserve-interaction-wrapper.is-open .reserve-links-expand { opacity: 1; pointer-events: auto; top: 100%; margin-top: 20px; }
+        .btn-expand-link { 
+            background: #fff; border: 1px solid #EEE; padding: 10px 25px; font-size: 0.85rem; 
+            white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+        }
+        .btn-expand-link:hover { background: var(--c-bg-sub); }
 
-        /* Reveal Animation */
-        .reveal { opacity: 0; transform: translateY(40px); transition: 1.5s var(--ease); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        /* Information */
-        .info-card { background: var(--c-black); color: var(--c-white); padding: 120px 5%; text-align: center; position: relative; overflow: hidden; }
-        .info-grid { max-width: 800px; margin: 60px auto; text-align: left; position: relative; z-index: 2; }
-        .info-row { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 25px 0; font-size: 0.9rem; }
-        .info-label { color: var(--c-gray-400); font-family: var(--f-en); letter-spacing: 0.2em; }
-
-        /* Floating Action */
-        .fixed-action { position: fixed; bottom: 30px; right: 30px; z-index: 1001; background: var(--c-black); color: #fff; padding: 18px 40px; text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transition: 0.4s var(--ease); }
-        .fixed-action:hover { transform: translateY(-5px); background: #000; }
-
-        footer { padding: 80px 0 40px; text-align: center; border-top: 1px solid var(--c-gray-100); }
-        .footer-logo { font-family: var(--f-en); font-size: 1.4rem; opacity: 0.4; margin-bottom: 15px; letter-spacing: 0.4em; }
-        .copyright { font-size: 0.55rem; color: var(--c-gray-text); }
+        /* SVG Filter for Glitter Effect */
+        .glitter-filter-svg { position: absolute; width: 0; height: 0; }
 
         @media (max-width: 1024px) {
-            .mua-gallery { grid-template-columns: repeat(3, 1fr); }
+            .menu-txt-col { padding: 60px; }
+            .menu-img-col { min-height: 450px; }
         }
 
         @media (max-width: 768px) {
-            .nav-menu a:not(.nav-book) { display: none; }
-            .mua-gallery { grid-template-columns: repeat(2, 1fr); }
-            .bg-typo { font-size: 40vw; }
-            .voice-item p { font-size: 1.2rem; }
-            .fixed-action { width: calc(100% - 40px); left: 20px; bottom: 20px; text-align: center; padding: 16px; }
+            .pc-nav { display: none; }
+            .lp-wrapper header { padding: 15px 20px !important; }
+            .logo-text { font-size: 1.5rem; }
+
+            .hero { height: auto; aspect-ratio: 3 / 4; max-height: 80vh; }
+            .hero-bg-wrapper { top: 0; left: 0; width: 100%; height: 100%; }
+            .hero-logo-wrapper { width: 180px; height: 180px; }
+            .hero-glass-bg { width: 160px; height: 160px; }
+
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .gallery-item:nth-child(even) { margin-top: 30px; }
+
+            .section-padding { padding: 80px 0; }
+            .menu-visual-block { display: block; margin-bottom: 60px; }
+            .menu-img-col { width: 100%; height: 380px; margin-bottom: -40px; z-index: 1; }
+            .menu-txt-col { padding: 0 20px; background: transparent; z-index: 2; }
+            .menu-txt-inner { background: #fff; padding: 40px 25px; border: 1px solid #F0F0F0; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
+            
+            .menu-item-row { gap: 15px; }
+            .menu-thumb { width: 80px; height: 80px; }
+            .menu-item-header { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .menu-item-price { margin-left: 0; font-size: 1.15rem; }
+            
+            .info-block { padding: 60px 25px; }
+            .info-row { flex-direction: column; gap: 8px; border-bottom: 1px solid #F5F5F5; padding: 20px 0; }
+            .info-label { width: 100%; }
+
+            .btn-reserve-page { padding: 15px 40px; font-size: 1rem; }
+            .btn-outline { padding: 12px 30px; font-size: 0.9rem; }
         }
     </style>
 </head>
-<body id="js-app">
+<body>
 
-    <!-- Background Decor -->
-    <div class="mua-background-canvas">
-        <div class="mua-bg-marble"></div>
-        <div class="bg-typo typo-1">MUA</div>
-        <div class="bg-typo typo-2">MINIMAL</div>
-        <div class="line-art-container" id="js-line-art"></div>
-    </div>
+<svg class="glitter-filter-svg">
+  <filter id="glitter-filter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.4 0" result="white-dots" />
+    <feComposite operator="in" in="white-dots" in2="SourceGraphic" />
+    <feBlend mode="screen" in2="SourceGraphic" />
+  </filter>
+</svg>
 
-    <!-- SVG Decorative Lines -->
-    <div class="mua-lines">
-        <svg viewBox="0 0 1000 8000" preserveAspectRatio="none" style="width: 100%; height: 100%;">
-            <path id="path1" class="mua-path" d="M100,0 C300,800 800,1200 200,2500 S950,3800 300,5000 S700,6500 500,8000" />
-            <path id="path2" class="mua-path" d="M900,200 C700,900 200,1500 800,2800 S50,4500 700,6000 S300,7500 500,8000" />
+<div class="lp-wrapper" id="js-lp-wrapper">
+    <div class="bg-texture"></div>
+    <div class="line-art-bg">
+        <svg class="line-svg" viewBox="0 0 100 2200" preserveAspectRatio="none">
+            <path class="line-path" id="linePath" d="M30,0 C70,250 -10,500 40,750 S 90,1100 20,1450 S -20,1850 50,2200" />
+            <path class="line-path" style="stroke-width: 4; opacity: 0.1;" d="M35,0 C75,260 -5,510 45,760" />
+            <path class="line-path" style="stroke-width: 1; opacity: 0.15;" d="M25,1400 S -15,1800 55,2150" />
         </svg>
     </div>
 
-    <header class="header" id="header">
-        <div class="header-inner">
-            <a href="#" class="logo-text">MUA</a>
-            <nav class="nav-menu">
-                <a href="#concept">Concept</a>
-                <a href="#works">Works</a>
-                <a href="#menu">Menu</a>
-                <a href="#voice">Voice</a>
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="nav-book">Reserve</a>
-            </nav>
-        </div>
+    <header id="lp-header" class="lp-header">
+        <a href="#" class="logo-text">MUA</a>
+        <nav class="pc-nav">
+            <a href="#concept" class="nav-link">Concept</a>
+            <a href="#works" class="nav-link">Works</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#voice" class="nav-link">Voice</a>
+            <a href="#info" class="nav-link">Information</a>
+            <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="nav-link">Nailie</a>
+            <a href="https://instagram.com/m.white___nail" target="_blank" class="nav-link">Instagram</a>
+        </nav>
     </header>
 
-    <section class="hero" id="hero">
-        <div class="hero-img-box">
-            <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/heromua.png" class="hero-img" id="js-hero-img" alt="Hero">
-            <div class="hero-vignette"></div>
+    <section class="hero js-hero-trigger">
+        <div class="hero-bg-wrapper">
+            <picture>
+                <source media="(max-width: 768px)" srcset="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/heromua1-1.png">
+                <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/heromua.png" id="heroBg" class="hero-bg-img" alt="Nail Art Atmosphere" width="1920" height="1080" decoding="async">
+            </picture>
         </div>
         <div class="hero-content">
-            <div class="hero-logo-unit" id="js-logo-unit">
-                <div class="hero-glass-circle"></div>
-                <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ロゴ白.png" class="hero-logo-img" alt="MUA">
+            <div class="hero-logo-wrapper">
+                <div class="hero-glass-bg"></div>
+                <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ロゴ白.png" alt="MUA" class="hero-logo-img" width="200" height="200">
             </div>
-            <p class="hero-copy" id="js-copy-unit">流行ではなく、<br>あなた自身を纏うネイル</p>
+            <p class="hero-sub-text">指先に、あなただけの魔法を。</p>
         </div>
     </section>
 
-    <!-- Concept Section -->
-    <section id="concept" class="sec">
-        <div class="container">
-            <h2 class="sec-title reveal">CONCEPT</h2>
-            <p class="reveal" style="font-family: var(--f-jp); font-size: clamp(1rem, 2.5vw, 1.5rem); line-height: 2; margin-bottom: 40px; text-align: center;">心に余白を、指先に品格を。</p>
-            <p class="reveal" style="max-width: 800px; margin: 0 auto; font-size: 0.9rem; color: var(--c-gray-text); text-align: justify; line-height: 2.2;">
-                無駄を削ぎ落とした静寂の空間で、本来の美しさを引き出す。MUAは、技術への妥協を許さないプロフェッショナリズムと、心から安らげるプライバシーを両立させた完全個室サロンです。最高峰の素材選びから、自爪を傷めないフィルイン技術まで。指先から始まる、確かな自信と新しいときめきを形にします。
-            </p>
-        </div>
-    </section>
-
-    <!-- Works Section: Smaller Photos -->
-    <section id="works" class="sec bg-gray">
-        <div class="container">
-            <h2 class="sec-title reveal">WORKS</h2>
-            <div class="mua-gallery">
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works1.png" alt="Nail Work 1"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works2.png" alt="Nail Work 2"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works3.png" alt="Nail Work 3"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works4.png" alt="Nail Work 4"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ワンカラー.jpg" alt="Nail Work 5"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ラメグラ＆カラーグラデーション.jpg" alt="Nail Work 6"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/美爪.jpg" alt="Nail Work 7"></div>
-                <div class="gallery-card reveal"><img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/heropic.png" alt="Nail Work 8"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Menu Section: All Menus -->
-    <section id="menu" class="sec">
-        <div class="container">
-            <h2 class="sec-title reveal">MENU</h2>
-            <div class="menu-list">
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="menu-item reveal">
-                    <div class="menu-item-info">
-                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ワンカラー.jpg" class="menu-thumb" alt="One Color">
-                        <div><span class="menu-cat">Hand</span><h3>ONE COLOR</h3></div>
-                    </div>
-                    <span class="price">¥6,000</span>
-                </a>
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="menu-item reveal">
-                    <div class="menu-item-info">
-                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ラメグラ＆カラーグラデーション.jpg" class="menu-thumb" alt="Gradation">
-                        <div><span class="menu-cat">Hand</span><h3>GRADATION</h3></div>
-                    </div>
-                    <span class="price">¥6,300</span>
-                </a>
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="menu-item reveal">
-                    <div class="menu-item-info">
-                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/美爪.jpg" class="menu-thumb" alt="French">
-                        <div><span class="menu-cat">Hand</span><h3>FRENCH / NUANCE</h3></div>
-                    </div>
-                    <span class="price">¥6,800〜</span>
-                </a>
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="menu-item reveal">
-                    <div class="menu-item-info">
-                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works1.png" class="menu-thumb" alt="Seasonal">
-                        <div><span class="menu-cat">Hand</span><h3>SEASONAL DESIGN</h3></div>
-                    </div>
-                    <span class="price">¥7,500〜</span>
-                </a>
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="menu-item reveal">
-                    <div class="menu-item-info">
-                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works4.png" class="menu-thumb" alt="Foot">
-                        <div><span class="menu-cat">Foot</span><h3>FOOT ONE COLOR</h3></div>
-                    </div>
-                    <span class="price">¥7,000</span>
-                </a>
-                <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="menu-item reveal">
-                    <div class="menu-item-info">
-                        <div class="menu-thumb" style="background:var(--c-gray-100); display:flex; align-items:center; justify-content:center; font-family:var(--f-en); font-size:0.6rem;">CARE</div>
-                        <div><span class="menu-cat">Care</span><h3>NAIL CARE COURSE</h3></div>
-                    </div>
-                    <span class="price">¥4,500</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Voice Section: Extended -->
-    <section id="voice" class="sec bg-gray">
-        <div class="container">
-            <h2 class="sec-title reveal">VOICE</h2>
-            <div class="voice-grid">
-                <div class="voice-item js-focus">
-                    <p>「自分を大切にしたくなる空間。ネイルの形も一番綺麗に見えるように整えてくれます。」</p>
-                    <span>@mashiro.mw</span>
-                </div>
-                <div class="voice-item js-focus">
-                    <p>「丁寧なカウンセリングと確かな技術。持ち込みデザインの再現度が素晴らしくて感動しました。」</p>
-                    <span>@haru9421</span>
-                </div>
-                <div class="voice-item js-focus">
-                    <p>「完全個室の贅沢。ネイル以上の価値を感じる、自分へのご褒美タイムです。」</p>
-                    <span>@massy425</span>
-                </div>
-                <div class="voice-item js-focus">
-                    <p>「フィルインのおかげで爪が強くなりました。細かなニュアンスまで汲み取ってくれるセンスが最高です。」</p>
-                    <span>@nana_nail_love</span>
+    <div class="sticky-wrapper">
+        <section id="concept" class="intro-section">
+            <div class="container">
+                <div class="intro-text-block js-reveal">
+                    <h2 class="title-en">Concept</h2>
+                    <span class="title-jp">コンセプト</span>
+                    <p class="intro-p">
+                        MUAは、完全プライベートネイルサロンです。<br>
+                        白とグレーを基調とした洗練された空間で、<br>
+                        日常の喧騒を忘れ、<br>
+                        あなただけの特別な時間をお過ごしください。
+                    </p>
+                    <p class="intro-p">
+                        トレンドを取り入れたアートから<br>
+                        美しいオフィスネイルまで。<br>
+                        フィルイン技術で自爪を大切にしながら、<br>
+                        理想の指先を叶えます。
+                    </p>
                 </div>
             </div>
-            <div class="voice-btn-area reveal">
-                <a href="https://nailie.jp/beautist/16guvcfJPN/reviews" target="_blank" class="view-more-line">その他の口コミをすべて見る</a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Info Section -->
-    <section id="info" class="sec">
-        <div class="container">
-            <div class="info-card reveal">
-                <h2>INFORMATION</h2>
-                <div class="info-grid reveal">
-                    <div class="info-row"><span class="info-label">Address</span><span>東京都足立区伊興 / 竹ノ塚駅 徒歩7分</span></div>
-                    <div class="info-row"><span class="info-label">Hours</span><span>9:00 - 19:00 / 完全予約制</span></div>
-                    <div class="info-row"><span class="info-label">Policy</span><span>駐車場・駐輪スペース完備 / フィルイン対応</span></div>
+        <section id="works" class="section-padding">
+            <div class="container">
+                <div class="text-center js-reveal" style="margin-bottom: 60px;">
+                    <h2 class="title-en" style="font-size: 2.5rem;">Works</h2>
+                    <span class="title-jp">施術例</span>
                 </div>
-                <a href="https://instagram.com/m.white___nail" target="_blank" class="view-more-line" style="color:white; border-color:white;">INSTAGRAM @m.white___nail</a>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item js-reveal">
+                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works1.png" class="gallery-img" alt="Nail Design 1" loading="lazy" width="600" height="800">
+                    </div>
+                    <div class="gallery-item js-reveal" style="transition-delay: 0.1s;">
+                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works2.png" class="gallery-img" alt="Nail Design 2" loading="lazy" width="600" height="800">
+                    </div>
+                    <div class="gallery-item js-reveal" style="transition-delay: 0.2s;">
+                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works3.png" class="gallery-img" alt="Nail Design 3" loading="lazy" width="600" height="800">
+                    </div>
+                    <div class="gallery-item js-reveal" style="transition-delay: 0.3s;">
+                        <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/works4.png" class="gallery-img" alt="Nail Design 4" loading="lazy" width="600" height="800">
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <div class="footer-logo">MUA</div>
-        <p class="copyright">&copy; 2025 nail salon MUA. All rights reserved.</p>
-    </footer>
+        <section id="menu">
+            <div class="container text-center" style="margin-bottom: 80px;">
+                <h2 class="title-en js-reveal">Menu</h2>
+                <span class="title-jp js-reveal">提供メニュー</span>
+            </div>
 
-    <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" class="fixed-action">RESERVE</a>
+            <div class="menu-visual-block js-reveal">
+                <div class="menu-img-col">
+                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/heropic.png" class="menu-img js-parallax-img" alt="Simple Nail" loading="lazy">
+                </div>
+                <div class="menu-txt-col">
+                    <div class="menu-txt-inner">
+                        <h3 class="menu-cat-title">Simple & Basic</h3>
+                        <span class="menu-cat-sub">ハンドジェル - シンプル・基礎</span>
+                        
+                        <div class="menu-list">
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ワンカラー.jpg" alt="One Color" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>ワンカラー</span>
+                                        <span class="menu-item-price">¥6,000</span>
+                                    </div>
+                                    <p class="menu-item-desc">オフィスネイルや、シンプルなデザインがお好きな方に。90分</p>
+                                    <p class="menu-options">+ Color ¥500 / + Mirror ¥1,000</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/ラメグラ＆カラーグラデーション.jpg" alt="Gradation" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>グラデーション</span>
+                                        <span class="menu-item-price">¥6,300</span>
+                                    </div>
+                                    <p class="menu-item-desc">ラメや通常カラーでの美しいグラデーション。90分</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/美爪.jpg" alt="French" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>美爪フレンチ(ベース込)</span>
+                                        <span class="menu-item-price">¥6,800</span>
+                                    </div>
+                                    <p class="menu-item-desc">指先が最も綺麗に見えるフレンチデザイン。120分</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const header = document.getElementById('header');
-            const logoUnit = document.getElementById('js-logo-unit');
-            const copyUnit = document.getElementById('js-copy-unit');
-            const heroImg = document.getElementById('js-hero-img');
-            const paths = [document.getElementById('path1'), document.getElementById('path2')];
-            const reveals = document.querySelectorAll('.reveal');
-            const voices = document.querySelectorAll('.js-focus');
-            const lineArtContainer = document.getElementById('js-line-art');
-            const root = document.documentElement;
+            <div class="menu-visual-block js-reveal">
+                <div class="menu-img-col">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1000&auto=format&fit=crop" class="menu-img js-parallax-img" alt="Art Nail" loading="lazy">
+                </div>
+                <div class="menu-txt-col">
+                    <div class="menu-txt-inner">
+                        <h3 class="menu-cat-title">Design & Art</h3>
+                        <span class="menu-cat-sub">ハンドジェル - デザイン・アート</span>
+                        
+                        <div class="menu-list">
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/マグネット＆フラッシュジェル.jpg" alt="Magnet" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>マグネット＆フラッシュ</span>
+                                        <span class="menu-item-price">¥6,500</span>
+                                    </div>
+                                    <p class="menu-item-desc">人気のマグネットジェルorフラッシュジェルのワンカラー。120分</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/おまかせ.jpg" alt="Omakase Simple" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>おまかせデザイン(シンプル)</span>
+                                        <span class="menu-item-price">¥7,300</span>
+                                    </div>
+                                    <p class="menu-item-desc">モチーフや好みを伺い、シンプルめなデザインをご提案。120分</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/おまかせパーツ多め.jpg" alt="Omakase Art" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>おまかせデザイン(パーツ多め)</span>
+                                        <span class="menu-item-price">¥8,000</span>
+                                    </div>
+                                    <p class="menu-item-desc">パーツやアートをたっぷり使った贅沢なデザイン。150分</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-row">
+                                <div class="menu-thumb">
+                                    <img src="https://www.tenshoku-hikaku.jp/wp-content/uploads/2025/12/持ち込み.jpg" alt="Mochikomi" loading="lazy">
+                                </div>
+                                <div class="menu-item-content">
+                                    <div class="menu-item-header">
+                                        <span>持ち込みデザイン</span>
+                                        <span class="menu-item-price">¥8,800</span>
+                                    </div>
+                                    <p class="menu-item-desc">ご希望の画像を参考にデザインを作成します。150分</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            // Generate Abstract Line Art Background
-            for (let i = 0; i < 18; i++) {
-                const line = document.createElement('div');
-                line.className = 'abstract-line';
-                line.style.top = `${Math.random() * 100}%`;
-                line.style.left = `${Math.random() * -20}%`;
-                line.style.opacity = Math.random() * 0.4 + 0.1;
-                line.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
-                line.dataset.speed = Math.random() * 0.2 + 0.05;
-                lineArtContainer.appendChild(line);
+            <div class="container section-padding">
+                <div class="text-center js-reveal" style="max-width: 800px; margin: 0 auto;">
+                    <h3 class="menu-cat-title" style="font-size: 2.5rem;">Option & Care</h3>
+                    <p style="margin-bottom: 50px; color: var(--c-text-light);">パーツ追加やオフメニュー</p>
+                    
+                    <div class="option-grid">
+                        <div class="option-col">
+                            <div class="menu-item-simple">
+                                <div class="menu-item-header"><span>パーツ追加(1)</span> <span>¥500〜</span></div>
+                                <p class="menu-item-desc">小ぶりストーン等10個まで</p>
+                            </div>
+                            <div class="menu-item-simple">
+                                <div class="menu-item-header"><span>パーツ追加(2)</span> <span>¥1,000〜</span></div>
+                                <p class="menu-item-desc">大サイズパーツ片手1つ</p>
+                            </div>
+                            <div class="menu-item-simple">
+                                <div class="menu-item-header"><span>長さだし</span> <span>¥550/1本</span></div>
+                            </div>
+                        </div>
+                        <div class="option-col">
+                            <div class="menu-item-simple">
+                                <div class="menu-item-header"><span>オフのみ(当店)</span> <span>¥2,800</span></div>
+                            </div>
+                            <div class="menu-item-simple">
+                                <div class="menu-item-header"><span>オフのみ(他店)</span> <span>¥4,800</span></div>
+                            </div>
+                            <div class="menu-item-simple">
+                                <div class="menu-item-header"><span>亀裂補強</span> <span>¥300/1本</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-area js-reveal">
+                <div class="reserve-interaction-wrapper" id="js-reserve-wrapper">
+                    <button class="btn-reserve-page js-open-reserve-links">Reserve Now</button>
+                    <div class="reserve-links-expand">
+                        <a href="https://nailie.jp/beautist/16guvcfJPN" target="_blank" rel="noopener" class="btn-expand-link">Nailie</a>
+                        <a href="https://www.instagram.com/m.white___nail" target="_blank" rel="noopener" class="btn-expand-link">Instagram DM</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="voice" class="voice-section">
+            <div class="container text-center js-reveal">
+                <h2 class="title-en">Voice</h2>
+                <span class="title-jp">お客様の声</span>
+            </div>
+            <div class="voice-marquee-wrapper js-reveal">
+                <div class="voice-track">
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>mashiro.mw 様</span></div>
+                        <p class="voice-body">白とシルバーの絶妙なニュアンスが本当に可愛いです！パーツの持ち込みにも丁寧に対応していただき、理想以上の仕上がりでした💞</p>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>haru9421 様</span></div>
+                        <p class="voice-body">清潔感のある店内で、リラックスして過ごせました。フォルムがとても綺麗で、指が長く見えるのが嬉しいです✨🎄</p>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>massy425 様</span></div>
+                        <p class="voice-body">いつも丁寧にカウンセリングしてくださいます。今回のホワイトネイルも最強に可愛くて、周りからも褒められます🫶🏻</p>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>nsmr._.kh 様</span></div>
+                        <p class="voice-body">マグネットネイルの奥行き感がすごいです！派手すぎず、でも存在感のあるデザインで大満足です♩</p>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>smile32063 様</span></div>
+                        <p class="voice-body">もうなんでこんなに再現度が高く素晴らしいのかもはや天才的だと思います！また来月もよろしくお願いします！</p>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>mashiro.mw 様</span></div>
+                        <p class="voice-body">白とシルバーの絶妙なニュアンスが本当に可愛いです！パーツの持ち込みにも丁寧に対応していただき、理想以上の仕上がりでした💞</p>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-card-header"><span class="voice-stars">★★★★★</span><span>haru9421 様</span></div>
+                        <p class="voice-body">清潔感のある店内で、リラックスして過ごせました。フォルムがとても綺麗で、指が長く見えるのが嬉しいです✨🎄</p>
+                    </div>
+                </div>
+            </div>
+             <div class="cta-area js-reveal" style="margin-top: 50px;">
+                <!-- 修正箇所: 背景同化を防ぐため btn-outline クラスを適用 -->
+                <a href="https://nailie.jp/beautist/16guvcfJPN/reviews" target="_blank" rel="noopener" class="btn-outline">View More Reviews</a>
+                <p style="font-size: 0.8rem; color: var(--c-text-main); margin-top: 20px; letter-spacing: 0.1em; font-weight: 500;">Nailieで口コミをすべて見る</p>
+            </div>
+        </section>
+
+        <section id="info" class="section-padding">
+            <div class="container">
+                <div class="info-block js-reveal">
+                    <h2 class="title-en text-center">Information</h2>
+                    <div style="max-width: 850px; margin: 80px auto 0;">
+                        <div class="store-block">
+                            <h3 class="store-name">竹ノ塚店</h3>
+                            <dl class="info-dl">
+                                <div class="info-row">
+                                    <dt class="info-label">Address</dt>
+                                    <dd class="info-val">東京都 足立区 伊興<br><small style="color: #666;">※プライベートサロンのため、ご予約確定後に詳細な住所をお伝えいたします。</small></dd>
+                                </div>
+                                <div class="info-row">
+                                    <dt class="info-label">Access</dt>
+                                    <dd class="info-val">東武スカイツリーライン 竹ノ塚駅 徒歩7分<br><small>（駐車場・駐輪スペースあり）</small></dd>
+                                </div>
+                                <div class="info-row">
+                                    <dt class="info-label">Open</dt>
+                                    <dd class="info-val">9:00 / 11:30 / 14:00 / 16:30<br>（夜8時以降、朝10時前も応相談）</dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="info-row" style="margin-top: 40px; border-top: none; padding-top: 0;">
+                            <dt class="info-label">Features</dt>
+                            <dd class="info-val">フィルイン対応 / 持ち込みOK / お子様連れOK / Netflix・AmazonPrime完備 / 個室 / 完全予約制</dd>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center js-reveal" style="margin-top: 80px;">
+                    <p style="font-size: 0.85rem; margin-bottom: 30px; color: #333;">注意事項・キャンセルポリシーについてはご予約時にご確認ください。</p>
+                    <a href="https://instagram.com/m.white___nail" target="_blank" rel="noopener" class="insta-link">Instagram: @m.white___nail</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">MUA</div>
+            <p style="font-size: 0.7rem; color: #999; letter-spacing: 0.2em; text-transform: uppercase;">&copy; nail salon MUA. All Rights Reserved.</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', () => {
+        const heroBg = document.getElementById('heroBg');
+        if(heroBg) heroBg.classList.add('loaded'); 
+        setTimeout(() => {
+            const hero = document.querySelector('.hero');
+            if(hero) hero.classList.add('active'); 
+        }, 500);
+    });
+
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('lp-header');
+        if (header) {
+            if (window.scrollY > 50) {
+                header.classList.add('is-scrolled'); 
+            } else {
+                header.classList.remove('is-scrolled');
             }
+        }
+    });
 
-            const abstractLines = document.querySelectorAll('.abstract-line');
-            let ticking = false;
+    const linePath = document.getElementById('linePath');
+    if(linePath) {
+        const pathLength = linePath.getTotalLength();
+        linePath.style.strokeDasharray = pathLength;
+        linePath.style.strokeDashoffset = pathLength;
 
-            const onScroll = () => {
-                const scrolled = window.scrollY;
-                const windowHeight = window.innerHeight;
-                const scrollHeight = document.documentElement.scrollHeight - windowHeight;
-                const scrollPercent = Math.min(scrolled / scrollHeight, 1);
-
-                root.style.setProperty('--scroll-pos', scrolled);
-
-                // Header Control
-                if (scrolled > 100) header.classList.add('scrolled');
-                else header.classList.remove('scrolled');
-
-                // Hero Image Parallax
-                if (scrolled < windowHeight * 1.5) {
-                    heroImg.style.transform = `translateY(${scrolled * 0.12}px) scale(${1 + scrolled * 0.00015})`;
-                }
-
-                // Line Art Parallax
-                abstractLines.forEach(line => {
-                    const speed = parseFloat(line.dataset.speed);
-                    line.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.004}deg)`;
-                });
-
-                // SVG Path Drawing
-                paths.forEach((p, i) => {
-                    const length = 6000;
-                    const draw = length * scrollPercent * (1.2 + i * 0.1);
-                    p.style.strokeDashoffset = Math.max(0, length - draw);
-                });
-
-                // Voice Focus Highlighting
-                voices.forEach(v => {
-                    const rect = v.getBoundingClientRect();
-                    if (rect.top < windowHeight * 0.75 && rect.bottom > windowHeight * 0.25) {
-                        v.classList.add('active');
-                    } else {
-                        v.classList.remove('active');
-                    }
-                });
-            };
-
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    window.requestAnimationFrame(() => {
-                        onScroll();
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            });
-
-            // Initial Animation
-            setTimeout(() => {
-                logoUnit.style.opacity = '1';
-                logoUnit.style.transform = 'translateY(0)';
-                copyUnit.style.opacity = '1';
-                copyUnit.style.transform = 'translateY(0)';
-            }, 400);
-
-            // Intersection Observer for Reveals
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            reveals.forEach(el => observer.observe(el));
+        window.addEventListener('scroll', () => {
+            const scrollPercentage = (document.documentElement.scrollTop + document.body.scrollTop) / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+            const drawLength = pathLength * (scrollPercentage * 1.3);
+            linePath.style.strokeDashoffset = Math.max(0, pathLength - drawLength);
         });
-    </script>
+    }
+
+    const parallaxImages = document.querySelectorAll('.js-parallax-img');
+    const revealElements = document.querySelectorAll('.js-reveal');
+    const heroBgImg = document.getElementById('heroBg');
+
+    function onScroll() {
+        const scrollY = window.scrollY;
+        const windowHeight = window.innerHeight;
+
+        if (scrollY < windowHeight) {
+            const progress = scrollY / windowHeight;
+            if (heroBgImg) {
+                heroBgImg.style.transform = `scale(${1 + progress * 0.1}) translateY(${progress * 8}%)`;
+                heroBgImg.style.opacity = 1 - progress * 0.4;
+            }
+        }
+
+        parallaxImages.forEach(img => {
+            const rect = img.parentElement.getBoundingClientRect();
+            if (rect.top < windowHeight && rect.bottom > 0) {
+                const speed = 0.1;
+                const offset = (rect.top - windowHeight / 2) * speed;
+                img.style.transform = `translateY(${offset}px) scale(1.1)`;
+            }
+        });
+
+        revealElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const triggerPoint = windowHeight * 0.9;
+            if (rect.top < triggerPoint) {
+                el.classList.add('is-visible');
+                el.style.opacity = "1";
+                el.style.transform = "translateY(0)";
+                el.style.transition = "all 1.2s ease-out";
+            }
+        });
+    }
+
+    revealElements.forEach(el => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(40px)";
+    });
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                onScroll();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+    onScroll(); 
+
+    const reserveWrapper = document.getElementById('js-reserve-wrapper');
+    const reserveTrigger = document.querySelector('.js-open-reserve-links');
+
+    if(reserveTrigger) {
+        reserveTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            reserveWrapper.classList.toggle('is-open');
+        });
+    }
+
+    document.addEventListener('click', () => {
+        if(reserveWrapper) reserveWrapper.classList.remove('is-open');
+    });
+</script>
 </body>
 </html>
